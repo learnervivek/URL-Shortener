@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>URL Shortner</h1>
+    <% if(locals.id){ %>
+        <p> URL Generated : http://localhost:8001/<%= id%>
+        </p>
+        <% } %>
+            <div>
+                <form action="/url" method="post">
+                    <label for="/url">Enter your Original URL</label>
+                    <input type="text" name="url" placeholder="https://example.com">
+                    <button type="submit">Generate</button>
+                </form>
+            </div>
+
+            <div>
+                <% if(locals.urls && urls.length > 0){ %>
+                    <table border="1" style="margin-top: 20px; border-collapse: collapse; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 10px;">S. no</th>
+                                <th style="padding: 10px;">ShortID</th>
+                                <th style="padding: 10px;">Redirect</th>
+                                <th style="padding: 10px;">Clicks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% urls.forEach((url , index )=> { %>
+                                <tr>
+                                    <td style="padding: 10px;">
+                                        <%= index +1 %>
+                                    </td>
+                                    <td style="padding: 10px;">
+                                        <%= url.shortId %>
+                                    </td>
+                                    <td style="padding: 10px;">
+                                        <%= url.redirectURL %>
+                                    </td>
+                                    <td style="padding: 10px;">
+                                        <%= url.visitHistory.length %>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                <% } else { %>
+                    <p style="margin-top: 20px;">No URLs yet. Create one above!</p>
+                <% } %>
+            </div>
+
+</body>
+
+</html>

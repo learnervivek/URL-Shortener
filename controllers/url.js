@@ -12,12 +12,14 @@ async function handleGenerateNewShortURL(req , res){
         visitHistory : []
    });
 
-    return res.json({id : shortID})
+    return res.render("home",{
+        id:shortID,
+    })
 }
 
 async function handleGetAnalytics(req,res){
     const shortId =req.params.shortId;
-    const result = await URL.findOne({shortId})
+    const result = await URL.findOne({shortId : shortId})
     return res.json({totalClicks:result.visitHistory.length,analytics:result.visitHistory})
 }
 
